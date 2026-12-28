@@ -8,7 +8,9 @@ Several documents and Ndless programs open at once on the TI-Nspire CX II-T (TI-
 * Programs that live beside TI-OS (nLayer's, nTune) are never stopped: only their screen closes, and Ctrl+Tab opens it again.
 * In any other Ndless program Ctrl+Tab stops it where it is. Ctrl+Tab back, and it goes on. Del on a program ends it at once, also one that hangs.
 
-A copy in `ndless/startup` starts it with Ndless. Restart the calculator before putting a new version on it: unloading loses the documents that are not on the screen.
+## Install
+
+Copy `ntabs.tns` from the [newest release](https://github.com/rcdri/ntabs/releases/latest) to the calculator and open it. A copy in `ndless/startup` starts it with Ndless. Restart the calculator before putting a new version on it: unloading loses the documents that are not on the screen.
 
 Limits: documents that are open but not saved are lost when the calculator restarts. A program made for the old display (compatibility mode) or one that switches fast interrupts off
 cannot be paused. Not while a menu or dialog is open.
