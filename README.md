@@ -12,6 +12,12 @@ Several documents and Ndless programs open at once on the TI-Nspire CX II-T (TI-
 
 Copy `ntabs.tns` from the [newest release](https://github.com/rcdri/ntabs/releases/latest) to the calculator and open it. A copy in `ndless/startup` starts it with Ndless. Restart the calculator before putting a new version on it: unloading loses the documents that are not on the screen.
 
+Opening `ntabs.tns` by hand shows the status, even if nTabs is already running. Automatic startup is silent. To test switching, open two different saved documents, hold Ctrl and tap Tab. Keep Ctrl down to see the switcher.
+
+You can leave nDrive in `ndless/startup` and open nTabs by hand. nDrive runs in the background. Use Ctrl+U for its status.
+
+Persistent Ndless r2023 can suppress the save prompt. nTabs leaves that setting alone. **Save your work explicitly before closing documents or restarting.** If nTabs reports a changed instruction, include the address, value and Ndless revision when reporting the problem.
+
 Limits: documents that are open but not saved are lost when the calculator restarts. A program made for the old display (compatibility mode) or one that switches fast interrupts off
 cannot be paused. Not while a menu or dialog is open.
 

@@ -1,4 +1,5 @@
 #include "ntabs.h"
+#include "tios.h"
 #include <string.h>
 
 static const Ti t_640_t = {
@@ -9,15 +10,37 @@ static const Ti t_640_t = {
     .close_sites = {0x1030ff74, 0x1030ffc8, 0x10310f68, 0x10337480, 0x1033774c, 0x1033785c}, .ask_sites = {0x1030ffa4, 0x10311070, 0x103376b4, 0x103378b0},
     .irq_control = 0x1042b490, .exam = 0x10021c48,
     .free = (void *)0x10a0a1d0, .task = (void *)0x10429278};
-static const uint32_t marks[][2] = {{0x10336548, 0}, {0x1002864c, 0xe92d4010}, {0x10027cbc, 0xe92d4ff0}, {0x10028454, 0xe92d41f0}, {0x105d5670, 0xe92d4010},
-    {0x1042b494, 0xe20010c0}, {0x100655d0, 0}, {0x1030ff70, 0xebf461b5}};
+static const uint32_t marks[][2] = {{0x1002864c, 0xe92d4010}, {0x10028454, 0xe92d41f0}, {0x105d5670, 0xe92d4010},
+    {0x1042b494, 0xe20010c0}, {0x1030ff70, 0xebf461b5}};
 const Ti *ti;
-bool ti_find(void)
+const char *ti_check_os(void)
 {
-    if (!layer_supported()) return false;
-    for (unsigned i = 0; i < sizeof marks / sizeof *marks; ++i) if (marks[i][1] && R32(marks[i][0]) != marks[i][1]) return false;
-    ti = &t_640_t;
+    /* The same OS identifier used by Ndless for the non-CAS CX II-T. */
+    if (R32(0x10000020) != 0x1042a600) return "nTabs needs the non-CAS CX II-T with TI-OS 6.4.0.74.";
+    if (!layer_supported()) return "CX II-T 6.4.0.74 detected. nLayer could not verify the TI-OS functions it needs.";
+    return NULL;
+}
+
+/* Ndless r2023's persistency.c installs all three hooks together. Only
+ * accept jumps into the loader's own allocation. Leave its dialog alone. */
+static bool persistent_ndless(uint32_t loader_return)
+{
+    const uint32_t sites[] = {t_640_t.ask, 0x10031e5c, 0x10031afc};
+    uintptr_t from, to;
+    if (!os_heap_block(loader_return, &from, &to)) return false;
+    for (unsigned i = 0; i < sizeof sites / sizeof *sites; ++i) {
+        uint32_t target = R32(sites[i] + 4);
+        if (R32(sites[i]) != 0xe51ff004 || (target & 3u) || target < from || target >= to) return false;
+    }
     return true;
+}
+
+uint32_t ti_find(uint32_t loader_return)
+{
+    for (unsigned i = 0; i < sizeof marks / sizeof *marks; ++i) if (R32(marks[i][0]) != marks[i][1]) return marks[i][0];
+    if (R32(t_640_t.ask) != 0xe92d4ff0 && !persistent_ndless(loader_return)) return t_640_t.ask;
+    ti = &t_640_t;
+    return 0;
 }
 
 static void sync_code(uint32_t a, uint32_t n)

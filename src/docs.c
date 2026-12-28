@@ -282,7 +282,7 @@ static int on_open(const char *dir, const char *file, int show)
 void docs_start(void)
 {
     orig_open = ti_hook(ti->open, on_open);
-    orig_ask = ti_hook(ti->ask, on_ask);
+    if (R32(ti->ask) != 0xe51ff004) orig_ask = ti_hook(ti->ask, on_ask);  /* persistent Ndless owns the dialog */
     orig_arrange = ti_hook(ti->arrange, on_arrange);
     ti_hook(ti->close, on_close);                       /* always done here: nothing goes back */
 }

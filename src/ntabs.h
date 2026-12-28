@@ -34,7 +34,8 @@ typedef struct {
     uint32_t exam;                                      /* bool (*)(void) */
 } Ti;
 extern const Ti *ti;
-bool ti_find(void);
+const char *ti_check_os(void);
+uint32_t ti_find(uint32_t loader_return);               /* address of a conflicting instruction, or zero */
 void *ti_hook(uint32_t at, void *fn);                   /* returns what calls the original */
 void ti_poke(uint32_t at, uint32_t word);               /* in code; undone by ti_unhook */
 void ti_unhook(void);
