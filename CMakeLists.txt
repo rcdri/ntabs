@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.24)
-project(ntabs LANGUAGES C ASM)
+project(ntabs VERSION 0.1.0 LANGUAGES C ASM)
 find_package(Ndless 0.1 CONFIG REQUIRED)
 set(NLAYER "${CMAKE_CURRENT_LIST_DIR}/nlayer" CACHE PATH "nLayer's sources (github.com/rcdri/nLayer)")
 include(${NLAYER}/cmake/nLayer.cmake)
