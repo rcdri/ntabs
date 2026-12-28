@@ -1,0 +1,10 @@
+cmake_minimum_required(VERSION 3.24)
+project(ntabs LANGUAGES C ASM)
+find_package(Ndless 0.1 CONFIG REQUIRED)
+set(NLAYER "${CMAKE_CURRENT_LIST_DIR}/nlayer" CACHE PATH "nLayer's sources (github.com/rcdri/nLayer)")
+include(${NLAYER}/cmake/nLayer.cmake)
+add_nspire_program(ntabs SOURCES src/main.c src/ti.c src/docs.c src/progs.c src/switch.c NAME "nTabs" AUTHOR "rcdri"
+    GENZEHN_FLAGS --240x320-support true --uses-lcd-blit false GC_SECTIONS)
+layer_program(ntabs)
+target_include_directories(ntabs PRIVATE ${NLAYER}/src)
+target_compile_options(ntabs PRIVATE -marm -O2 -Wall -Wextra -Wno-array-bounds)
